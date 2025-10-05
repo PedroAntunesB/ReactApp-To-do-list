@@ -4,7 +4,7 @@ import { RemoveTarefa } from "./RemoveTarefa";
 import { ConcluirTarefa } from "./ConcluirTarefa";
 
 export function List() {
-  const [tarefas] = useContext(TarefaContext);
+  const { tarefas } = useContext(TarefaContext);
   const ulRef = useRef(null);
   const renderTarefas = (tarefas) => {
     return tarefas.map((tarefa, index) => (

@@ -3,16 +3,7 @@ import { TarefaContext } from "./context/TarefaContext";
 
 export function InputForm() {
   const inputRef = useRef(null);
-  const [tarefas, setTarefas] = useContext(TarefaContext);
-  const adcionarTarefa = (nomeTarefa) => {
-    const novaTarefa = {
-      nome: nomeTarefa,
-      isCompleted: false,
-    };
-    setTarefas(() => {
-      return [...tarefas, novaTarefa];
-    });
-  };
+  const { adicionarTarefa } = useContext(TarefaContext);
   return (
     <>
       <input
@@ -20,7 +11,7 @@ export function InputForm() {
         type="text"
         placeholder="Escreva o nome da Tarefa"
       />
-      <button onClick={() => adcionarTarefa(inputRef.current.value)}>
+      <button onClick={() => adicionarTarefa(inputRef.current.value)}>
         Adicionar
       </button>
     </>
